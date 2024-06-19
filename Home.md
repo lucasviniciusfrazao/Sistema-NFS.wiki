@@ -1,6 +1,5 @@
-<div style="text-align: center;">
 ![nfs1](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/nfs_01.gif)
-</div>
+
 
 
 
