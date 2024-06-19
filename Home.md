@@ -1,15 +1,18 @@
+<div style="text-align: center;">
+![nfs1](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/nfs_01.gif)
+</div>
 
-![nfs2](https://github.com/wendersoon/sistema_NFS/assets/70353348/d3c6fa31-5389-4cbc-bbda-9ecb846986ad)
+
 
 # Introdução
 
-Essa wiki documenta todas as etapas de implementação de um sistema de arquivos NFS proposto pelo professor [Paulo Henrique Sousa Barbosa](https://github.com/agenteph) na disciplina de Sistemas Operacionais do curso de Ciência da Computação do Instituto Federal de Educação, Ciência e Tecnologia do Maranhão - Campus Imperatriz (IFMA). Projeto implementado pelos os discentes do 6º período [Elvis Rodrigues Almeida](https://github.com/Elvis-Almeida) e [Wenderson Oliveira Melo](https://github.com/dswendersonmelo).
+Essa wiki documenta todas as etapas de implementação de um sistema de arquivos NFS proposto pelo professor [Paulo Henrique Sousa Barbosa](https://github.com/agenteph) na disciplina de Sistemas Distribuídos do curso de Ciência da Computação do Instituto Federal de Educação, Ciência e Tecnologia do Maranhão - Campus Imperatriz (IFMA). Projeto implementado pelos os discentes do 7º período [Lucas Vinícius Rodrigues Frazão](https://github.com/lucasviniciusfrazao) e [Thiago Figuereredo Da Costa Antunes](https://github.com/thiago-figueredo).
 
 ### Mas o que é um Sistema de Arquivos NFS?
 
-NFS (Network File System) é um sistema de arquivos distribuídos com um protocolo baseado em RPC, com um relacionamento cliente/servidor entre a máquina que possui um sistema de arquivo a ser distribuído e a máquina que aguarda o acesso a estes sistemas de arquivos.
- 
-O NFS é útil para compartilhar diretórios de arquivos entre múltiplos usuários da mesma rede. Por exemplo: um grupo de usuários trabalhando no mesmo projeto podem ter acesso aos arquivos deste projeto usando um diretório compartilhado do sistema de arquivo NFS (comumente conhecido como partilha do NFS) montado no diretório /myproject. Para accessar os arquivos compartilhados, o usuário vai ao diretório /myproject. Não há senhas ou comandos especiais para lembrar. Os usuários trabalham como se o diretório estivesse em suas máquinas locais assim tendo um trabalho mais eficiente e rápido. 
+NFS (Network File System) é um sistema de arquivos distribuído que utiliza um protocolo baseado em RPC, estabelecendo uma relação cliente/servidor entre a máquina que possui o sistema de arquivos a ser compartilhado e a máquina que acessa esses arquivos.
+
+O NFS é ideal para compartilhar diretórios de arquivos entre vários usuários da mesma rede. Por exemplo, um grupo de pessoas trabalhando no mesmo projeto pode acessar os arquivos desse projeto através de um diretório compartilhado do sistema de arquivos NFS (geralmente chamado de partilha do NFS) montado no diretório /myproject. Para acessar os arquivos compartilhados, o usuário simplesmente vai ao diretório /myproject. Não há necessidade de senhas ou comandos especiais. Os usuários trabalham como se o diretório estivesse em suas máquinas locais, tornando o trabalho mais eficiente e rápido.
 
 
 ## Especificações dos computadores usados
