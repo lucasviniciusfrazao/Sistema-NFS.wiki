@@ -17,16 +17,15 @@ O NFS é ideal para compartilhar diretórios de arquivos entre vários usuários
 
 ## Especificações dos computadores usados
 
-### Elvis
+### Lucas
 
-Processador: Intel® Core™ i5-9300H CPU @ 2.40GHz × 8<br>
-Memória ram: 8GB<br>
-Placa de vídeo: GTX 1650<br>
-Sistema operacioal: Linux Pop!_OS 22.04 LTS<br>
-Disco: SSD NVMe m.2 512GB<br>
+Processador: Intel© Core™ i3-6006U CPU @ 2.00GHz × 2
+Memória ram: 16GB
+Sistema operacional: Windows 10
+Disco: SSD Sata 3 480.1 GB
 Placa de rede: Gigabit
 
-### Wenderson
+### Thiago
 
 Processador: Intel i3-1005G1 CPU @ 1.20GHz × 4<br>
 Memória ram: 4GB<br>
