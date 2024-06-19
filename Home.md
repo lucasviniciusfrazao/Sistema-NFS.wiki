@@ -1,4 +1,4 @@
-<img src="https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/nfs_01.gif" style="width:100%;" />
+<img src="https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/nfs_01.gif" style="width:100%;"/>
 
 
 # Introdução
