@@ -1,6 +1,4 @@
-![nfs1](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/nfs_01.gif)
-
-
+<img src="https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/nfs_01.gif" style="width:100%;" />
 
 
 # Introdução
