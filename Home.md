@@ -16,17 +16,17 @@ O NFS é ideal para compartilhar diretórios de arquivos entre vários usuários
 
 ### Lucas
 
-Processador: Intel© Core™ i3-6006U CPU @ 2.00GHz × 2
-Memória ram: 16GB
-Sistema operacional: Windows 10
-Disco: SSD Sata 3 480.1 GB
+Processador: Intel© Core™ i3-6006U CPU @ 2.00GHz × 2<br>
+Memória ram: 16GB<br>
+Sistema operacional: Windows 10<br>
+Disco: SSD Sata 3 480.1 GB<br>
 Placa de rede: Gigabit
 
 ### Thiago
 
 Processador: Intel i3-1005G1 CPU @ 1.20GHz × 4<br>
 Memória ram: 4GB<br>
-Sistema operacioal: Ubuntu 22.04.1 LTS<br>
+Sistema operacioal: Kali Linux 6.8.11-amd64<br>
 Disco: SSD NVMe 256GB<br>
 Placa de rede: Gigabit
 
