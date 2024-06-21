@@ -95,9 +95,9 @@ Placa de rede: Gigabit
 
 3. Monte o diretório compartilhado do servidor NFS:
    ```
-   sudo mount 192.168.1.106:/var/nfs/general /mnt/nfs/general
+   sudo mount 192.168.0.132:/var/nfs/general /mnt/nfs/general
    ```
-   Substitua `192.168.1.106` pelo endereço IP da máquina NFS_Server na rede interna.
+   Substitua `192.168.0.132` pelo endereço IP da máquina NFS_Server na rede interna.
 
 ![Image](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/cliente_03.png)
 
