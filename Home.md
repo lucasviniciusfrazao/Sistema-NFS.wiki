@@ -18,7 +18,7 @@ O NFS é ideal para compartilhar diretórios de arquivos entre vários usuários
 
 Processador: Intel© Core™ i3-6006U CPU @ 2.00GHz × 2<br>
 Memória ram: 16GB<br>
-Sistema operacional: Windows 10<br>
+Sistema operacional: Linux Mint 22.04<br>
 Disco: SSD Sata 3 480.1 GB<br>
 Placa de rede: Gigabit
 
@@ -26,7 +26,7 @@ Placa de rede: Gigabit
 
 Processador: Intel i3-1005G1 CPU @ 1.20GHz × 4<br>
 Memória ram: 4GB<br>
-Sistema operacioal: Kali Linux 6.8.11-amd64<br>
+Sistema operacioal: Linux Mint 22.04<br>
 Disco: SSD NVMe 256GB<br>
 Placa de rede: Gigabit
 
@@ -41,29 +41,39 @@ Placa de rede: Gigabit
    ``` sudo apt update
    sudo apt install nfs-kernel-server
    ```
+![Image](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/servidor_01.png)
 
 2. Crie um diretório para compartilhar via NFS:
    ```
    sudo mkdir -p /var/nfs/general
    sudo chown nobody:nogroup /var/nfs/general
    ```
+![Image](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/servidor_02.png)
 
 3. Configure as exportações NFS:
    Edite o arquivo `/etc/exports` e adicione a seguinte linha:
    ```
    /var/nfs/general *(rw,sync,no_subtree_check)
    ```
+![Image](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/servidor_03.png)
+
+![Image](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/servidor_04.png)
 
 4. Reinicie o serviço NFS:
    ```
    sudo exportfs -a
    sudo systemctl restart nfs-kernel-server
    ```
+![Image](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/servidor_05.png)
+
+![Image](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/servidor_06.png)
 
 5. Verifique as exportações:
    ```
    sudo exportfs -v
    ```
+
+![Image](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/servidor_07.png)
 
 ### Configuração do Cliente NFS
 
@@ -73,22 +83,30 @@ Placa de rede: Gigabit
    sudo apt install nfs-common
    ```
 
+![Image](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/cliente_01.png)
+
 2. Monte o diretório NFS:
    Crie um ponto de montagem:
    ```
    sudo mkdir -p /mnt/nfs/general
    ```
 
+![Image](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/cliente_02.png)
+
 3. Monte o diretório compartilhado do servidor NFS:
    ```
-   sudo mount 192.168.56.101:/var/nfs/general /mnt/nfs/general
+   sudo mount 192.168.1.106:/var/nfs/general /mnt/nfs/general
    ```
-   Substitua `192.168.56.101` pelo endereço IP da máquina NFS_Server na rede interna.
+   Substitua `192.168.1.106` pelo endereço IP da máquina NFS_Server na rede interna.
+
+![Image](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/cliente_03.png)
 
 4. Verifique a montagem:
    ```
    df -h | grep nfs
    ```
+
+![Image](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/cliente_04.png)
 
 ### Criação de Arquivos de Teste
 
