@@ -120,6 +120,9 @@ Placa de rede: Gigabit
    dd if=/dev/urandom of=/mnt/nfs/general/file_5GB bs=1G count=5
    dd if=/dev/urandom of=/mnt/nfs/general/file_10GB bs=1G count=10
    ```
+![Image](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/cliente_09.png)
+
+![Image](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/cliente_10.png)
 
 # Testes
 
