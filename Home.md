@@ -151,17 +151,17 @@ time rsync -avh --info=progress2 --stats /mnt/nfs/general/file_10GB /tmp/
 Abaixo os prints dos testes:
 
 * 1MB
-![teste1MB](https://user-images.githubusercontent.com/104470835/204933125-93bfe026-3618-4ed2-9d33-9c639dfa1286.jpg)
+![teste1MB](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/rsync_01.png)
 * 10MB
-![teste10MB](https://user-images.githubusercontent.com/104470835/204933302-2c38b289-53b5-473c-add3-c2ad0f09fc2c.jpg)
+![teste10MB](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/rsync_02.png)
 * 50MB
-![teste50MB](https://user-images.githubusercontent.com/104470835/204933471-7da6d0b6-f16d-46ab-a6b7-2d325d8925fb.jpg)
+![teste50MB](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/rsync_03.png)
 * 100MB
-![teste100MB](https://user-images.githubusercontent.com/104470835/204933577-c02e43b4-ad74-4843-974f-56565abb8a84.jpg)
+![teste100MB](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/rsync_04.png)
 * 1GB
-![teste1GB](https://user-images.githubusercontent.com/104470835/204933685-a5bf7649-93c8-4c51-989f-718f2765dd9d.jpg)
+![teste1GB](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/rsync_05.png)
 * 5GB
-![teste5GB](https://user-images.githubusercontent.com/104470835/204933851-f145fe74-023f-42ff-9018-ec3d21c8eebd.jpg)
+![teste5GB](https://github.com/lucasviniciusfrazao/Sistema-NFS/blob/main/rsync_06.png)
 
 
 # Conclusão
