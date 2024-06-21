@@ -162,24 +162,18 @@ Abaixo os prints dos testes:
 ![teste1GB](https://user-images.githubusercontent.com/104470835/204933685-a5bf7649-93c8-4c51-989f-718f2765dd9d.jpg)
 * 5GB
 ![teste5GB](https://user-images.githubusercontent.com/104470835/204933851-f145fe74-023f-42ff-9018-ec3d21c8eebd.jpg)
-* 15GB
-![teste15gb](https://user-images.githubusercontent.com/104470835/204933997-8f175ac5-886c-4354-9713-69269c295b49.jpg)
 
-E utilizando o comando `sudo iptraf` no servidor podemos ver a taxa de transferência em Mbps, mostrando que a transferência é em Gigabit:
-
-![Captura de tela de 2022-11-29 14-11-36](https://user-images.githubusercontent.com/104470835/204934552-5f5cf5a8-2d28-4d33-aec8-08b355d08356.jpg)
 
 # Conclusão
 A tabela seguinte mostra os resultados, de maneira resumida, que obtivemos:
 
-| Tamanho do Arquivo | Tempo de Transferência(em segundos) | Taxa Média de Transferência(em MB/s) |
+| Tamanho do Arquivo | Tempo de Transferência (segundos) | Taxa Média de Transferência(em MB/s) |
 |--- |--- |--- |
-| 1MB | 00,12 | 39,93 |
-| 10MB| 00,23 | 75,49 |
-| 50MB| 00,81 | 89,27 |
-| 100MB| 01,18 | 89,48 |
-| 1GB| 13,66 | 131,56 |
-| 5GB| 47,90 | 110,31 |
-| 15GB| 145,72 | 110,06 |
+| 1MB | 0m0,013s | 242,19 |
+| 10MB| 0m0,081s | 110,76 |
+| 50MB| 0m0,204s | 265,79 |
+| 100MB| 0m0,463s | 261,70 |
+| 1GB| 0m7,956s | 42,32 |
+| 5GB| 0m44,884s | 31,46 |
 
 Concluímos que todo o nosso sistema NFS obteve uma ótima performance, grande parte por causa dos dispositivos usados e o cabo cat5e.
