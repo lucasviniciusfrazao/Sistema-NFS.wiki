@@ -35,115 +35,97 @@ Placa de rede: Gigabit
 
 ## No Servidor
 
-### Instalação
+### Configuração do Servidor NFS
 
-1. Baixe e instale o servidor NFS pelo seguinte comando: 
+1. Instale o NFS no servidor:
+   ``` sudo apt update
+   sudo apt install nfs-kernel-server
+   ```
 
-`sudo apt-get install nfs-kernel-server`
+2. Crie um diretório para compartilhar via NFS:
+   ```
+   sudo mkdir -p /var/nfs/general
+   sudo chown nobody:nogroup /var/nfs/general
+   ```
 
-![Captura de tela de 2022-11-25 18-08-26](https://user-images.githubusercontent.com/104470835/204924876-fcd680b2-59bb-4678-b4a7-d1514c1411fe.jpg)
+3. Configure as exportações NFS:
+   Edite o arquivo `/etc/exports` e adicione a seguinte linha:
+   ```plaintext
+   /var/nfs/general *(rw,sync,no_subtree_check)
+   ```
 
-### Configuração
+4. Reinicie o serviço NFS:
+   ```
+   sudo exportfs -a
+   sudo systemctl restart nfs-kernel-server
+   ```
 
-2. Após a finalização da instalação, vamos criar um diretório na pasta raiz do sistema operacional. No nosso caso o diretório irá se chamar `/fast`. Podemos ver que nosso diretório foi criado com o comando ``ls:
+5. Verifique as exportações:
+   ```
+   sudo exportfs -v
+   ```
 
-![204157749-d4e5d326-e874-46b4-94b5-50745765ff52](https://user-images.githubusercontent.com/104470835/204926036-68d4b331-f7b1-4dd1-843d-00a055a61658.jpg)
+### Configuração do Cliente NFS
 
-![204157772-d8ab8599-d9c5-4da9-adbb-882e6d17456a](https://user-images.githubusercontent.com/104470835/204926156-820e60cc-fbe3-42b5-aecb-bce38ad3bfd4.jpg)
+1. Instale o NFS no cliente:
+   ```
+   sudo apt update
+   sudo apt install nfs-common
+   ```
 
-3. Nosso próximo passo é abrir o arquivo `/etc/exports` com o comando `sudo nano /etc/exports` para podermos adicionar as permissões ao nosso diretório recém criado. Nessa janela vamos adicionar as seguintes permissões de `rw` -leitura e escrita, `sync`- atualização automática, `no_subtree_check` - não vericação de subárvore e `no_root_squash` - permite que root remotos possam ser capazes de mudar quaisquer arquivos no sistema de arquivos compartilhados:
+2. Monte o diretório NFS:
+   Crie um ponto de montagem:
+   ```
+   sudo mkdir -p /mnt/nfs/general
+   ```
 
-![204157979-6271a2dd-195b-4b0b-98a0-7cd1b779299f](https://user-images.githubusercontent.com/104470835/204927862-4cd883e1-ceda-450f-9368-5a584f46fc8b.jpg)
+3. Monte o diretório compartilhado do servidor NFS:
+   ```
+   sudo mount 192.168.56.101:/var/nfs/general /mnt/nfs/general
+   ```
+   Substitua `192.168.56.101` pelo endereço IP da máquina NFS_Server na rede interna.
 
-![204158296-a0d836b0-6dc8-431a-8863-83967e919575](https://user-images.githubusercontent.com/104470835/204927986-2a5d5de6-1f9c-421d-a910-b33089da8a02.jpg)
+4. Verifique a montagem:
+   ```
+   df -h | grep nfs
+   ```
 
+### Criação de Arquivos de Teste
 
-
-4. Agora vamos negar todas as permissões de host, para isso vamos abrir o arquivo `/etc/hosts.deny` com o seguinte comando `sudo nano /etc/hosts.deny` e iremos adicionar as seguintes linhas:
-
-```
-portmap: ALL
-lockd: ALL
-mountd: ALL
-rquotad: ALL
-```
-![204159880-4e70fa7e-9d12-4886-acf9-db23ae8a3389](https://user-images.githubusercontent.com/104470835/204929015-8fb93215-17c4-4e92-b6b8-b0add8ea8429.jpg)
-
-![204160013-87467cec-8a3b-4541-862c-f394fcf959b1](https://user-images.githubusercontent.com/104470835/204929110-4b6d3022-eb7b-4347-8a6b-5a250a09f17e.jpg)
-
-
-5. Nesse passo vamos aprovar todas as permissões de host, para isso precisamos abrir o arquivo `/etc/hosts.allow` com o comando `sudo nano /etc/hosts.allow` e com isso adicionar as seguintes permissões para hosts na rede `192.168.0.0`:
-
-```
-portmap: 192.168.0.0/24
-lockd: 192.168.0.0/24
-rquotad 192.168.0.0/24
-mountd: 192.168.0.0/24
-statd: 192.168.0.0/24
-```
-![204160203-4616b02c-d2f8-48ac-8a3e-5f263bb21198](https://user-images.githubusercontent.com/104470835/204929675-9d1aa3b2-a875-4ed6-8ef0-cbfaa682ac29.jpg)
-
-![204160320-9be84ca2-74fb-449c-93f5-a5754c463edd](https://user-images.githubusercontent.com/104470835/204929772-aba1b00f-0acb-41ba-a3d2-9dbe46f0b12e.jpg)
-
-
-6. E antes de finalizarmos nossa configuração iremos reinicar nosso servidor, usando o seguinte comando `sudo /etc/init.d/nfs-kernel-server restart`:
-
-![204160381-40f45ec8-1554-4acb-9c8f-8e2bb5741571](https://user-images.githubusercontent.com/104470835/204930346-0755bf95-1739-43f4-a64f-c98cef9bc20f.jpg)
-
-
-Após reiniciar aparecerá deve apareceer essa mensagem:
-![204160549-68beaeb9-e380-4dd6-8ccc-faf786c62903](https://user-images.githubusercontent.com/104470835/204930573-646a736f-1a70-41c8-8864-c28679b7ff88.jpg)
-
-
-7. E como utilizaremos uma conexão via cabo, configurei com `ifconfig` a placa de rede com o `IP 192.168.0.1`:
-
-![Captura de tela de 2022-11-25 18-35-53](https://user-images.githubusercontent.com/104470835/204931554-9d306ac4-3dde-447c-a543-5c892d038811.jpg)
-
-Dessa forma, o servidor já está pronto para uso!!
-
-## No Cliente
-
-### Instalação
-
-1. Baixe e instale o cliente NFS pelo seguinte comando:
-
-`sudo apt-get install nfs-common`
-
-![install-nfs1](https://user-images.githubusercontent.com/104470835/204919672-d7efce7b-6435-4146-a15d-036a2464ba13.png)
-![install-nfs2](https://user-images.githubusercontent.com/104470835/204919702-65e49d8b-c326-403e-ad9f-c06dab8af70c.png)
-
-
-### Configuração
-
-2. Agora crie um diretório que será montado para o acesso. No meu caso chamei-o de /fast (é interessante ser o mesmo nome usado no servidor para facilitar a nomeação e lembrança dos diretórios), o diretório foi criado como mostra o comando `ls`:
-
-![criaçãode dir](https://user-images.githubusercontent.com/104470835/204920722-fa22a1cd-a74e-417a-aa6e-56a8f568620b.jpg)
-
-3. Abra o arquivo `/etc/fstab` e adicione o link do servidor que no caso é o `IP 192.168.0.1` como mostra a imagem abaixo:
- *  Abrir arquivo
-![comando_pasta](https://user-images.githubusercontent.com/104470835/204921181-e40b8302-ba32-4d41-bba5-e84c1b818382.jpg)
- *  Adicionar link do servidor
-![link-servidor](https://user-images.githubusercontent.com/104470835/204921842-6c5fe6ba-8059-4f37-9efd-6d74d59bf1bd.jpg)
-
-Perceba que na imagem após o caminho da pasta que criei para ser montada há `nfs rw 0 0`. Os significados são os seguintes: `nfs` - Network System File, `rw` - sistema de arquivos para leitura e escrita, o primeiro `0`- Este campo define se o dump do utilitário de backup fará backup do sistema de arquivos. Se definido como o sistema de arquivos "0" ignorado, o sistema de arquivos "1" será copiado e o segundo `0` - o Fsck order informa ao fsck qual ordem verificar os sistemas de arquivos, se definido como "0" o sistema de arquivos será ignorado. Para saber mais veja [aqui](https://help.ubuntu.com/community/Fstab).
-
-4. Antes de montar definitivamente o diretório `/fast`, configurei o IP da minha placa como `192.168.0.2` para ser da mesma classe de IP do servidor como mostra a imagem abaixo utilizando do comando `ifconfig`:
-
-![modificando a  rede 02](https://user-images.githubusercontent.com/104470835/204922618-9f291ab3-e04e-413b-a386-88f0a6c47f7c.jpg)
-
-5. Agora é montar o diretório com o seguinte comando:
-
-![mount](https://user-images.githubusercontent.com/104470835/204923362-d2546e8a-8d6d-4511-ab42-e822a6fe74bb.jpg)
-
-
-Pronto, finalmente temos a pasta montada e podemos iniciar os testes!!
-
+1. Crie arquivos de teste de vários tamanhos no cliente NFS:
+   ```
+   dd if=/dev/urandom of=/mnt/nfs/general/file_1MB bs=1M count=1
+   dd if=/dev/urandom of=/mnt/nfs/general/file_10MB bs=1M count=10
+   dd if=/dev/urandom of=/mnt/nfs/general/file_50MB bs=1M count=50
+   dd if=/dev/urandom of=/mnt/nfs/general/file_100MB bs=1M count=100
+   dd if=/dev/urandom of=/mnt/nfs/general/file_1GB bs=1G count=1
+   dd if=/dev/urandom of=/mnt/nfs/general/file_5GB bs=1G count=5
+   dd if=/dev/urandom of=/mnt/nfs/general/file_10GB bs=1G count=10
+   ```
 
 # Testes
 
 ## Como será testado?
 
-Testaremos nosso sistema NFS usando um cabo *cat5e*, serão transferidos arquivos de aproximadamente 15GB, 5GB, 1GB, 100MB, 50MB, 10MB e 1MB entre o cliente(Wenderson) e o servidor(Elvis). Mediremos o tempo decorrido com o seguinte comando `time rsync -avh --info=progress2 --stats pastaorigem pastadestino`.
+Testaremos nosso sistema NFS usando um cabo *cat5e*, serão transferidos arquivos de aproximadamente 15GB, 5GB, 1GB, 100MB, 50MB, 10MB e 1MB entre o cliente(Lucas) e o servidor(Thiago).
+
+1. Execute o comando `rsync`:
+ ```
+time rsync -avh --info=progress2 --stats /mnt/nfs/general/file_1MB /tmp/
+time rsync -avh --info=progress2 --stats /mnt/nfs/general/file_10MB /tmp/
+time rsync -avh --info=progress2 --stats /mnt/nfs/general/file_50MB /tmp/
+time rsync -avh --info=progress2 --stats /mnt/nfs/general/file_100MB /tmp/
+time rsync -avh --info=progress2 --stats /mnt/nfs/general/file_1GB /tmp/
+time rsync -avh --info=progress2 --stats /mnt/nfs/general/file_5GB /tmp/
+time rsync -avh --info=progress2 --stats /mnt/nfs/general/file_10GB /tmp/
+```
+
+-avh: Opções do rsync para copiar recursivamente (-a), preservar links simbólicos, permissões, etc. (-p), mostrar progresso (-v) e exibir informações detalhadas (-h).
+--info=progress2: Mostra o progresso da transferência de arquivo.
+--stats: Exibe estatísticas ao final da transferência.
+/mnt/nfs/general/file_<SIZE>: Caminho completo do arquivo de origem no diretório NFS montado, substitua <SIZE> pelo tamanho do arquivo.
+/tmp/: Caminho completo da pasta de destino.
+
 
 Abaixo os prints dos testes:
 
