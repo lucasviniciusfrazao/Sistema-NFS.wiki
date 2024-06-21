@@ -50,7 +50,7 @@ Placa de rede: Gigabit
 
 3. Configure as exportações NFS:
    Edite o arquivo `/etc/exports` e adicione a seguinte linha:
-   ```plaintext
+   ```
    /var/nfs/general *(rw,sync,no_subtree_check)
    ```
 
